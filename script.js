@@ -9,3 +9,9 @@ function getComputerChoice() {
     return "scissors";
   }
 }
+
+//Prompts the user to choose "rock", "paper" or "scissors"
+function getHumanChoice() {
+  const userInput = prompt('Enter your choice as "rock", "paper" or "scissors".');
+  return userInput.toLowerCase();
+}
