@@ -1,3 +1,20 @@
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
+
+function playRound(humanChoice, computerChoice) {
+  if (humanChoice === computerChoice) {
+    alert(`It's a tie! We both chose ${humanChoice}`);
+  } else if (humanChoice === "rock" && computerChoice === "scissors" ||
+    humanChoice === "paper" && computerChoice === "rock" ||
+    humanChoice === "scissors" && computerChoice === "paper") {
+      alert(`You win! Your ${humanChoice} beats my ${computerChoice}`);
+  } else {
+    alert(`You lose! My ${computerChoice} beats your ${humanChoice}`);
+  }
+}
+
 //Randomly picks "rock", "paper" or "scissors" for the computer
 function getComputerChoice() {
   const randomFloat = Math.random();
