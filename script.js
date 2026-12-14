@@ -1,17 +1,37 @@
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+playGame();
 
-playRound(humanSelection, computerSelection);
+//Gameplay loop to five rounds and show a final score
+function playGame() {
+  let humanScore = 0;
+  let computerScore = 0;
+  let tiedScore = 0;
 
-function playRound(humanChoice, computerChoice) {
-  if (humanChoice === computerChoice) {
-    alert(`It's a tie! We both chose ${humanChoice}`);
-  } else if (humanChoice === "rock" && computerChoice === "scissors" ||
-    humanChoice === "paper" && computerChoice === "rock" ||
-    humanChoice === "scissors" && computerChoice === "paper") {
-      alert(`You win! Your ${humanChoice} beats my ${computerChoice}`);
-  } else {
-    alert(`You lose! My ${computerChoice} beats your ${humanChoice}`);
+  for(i = 0; i < 5; i++) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+  }
+
+  alert(`Game over!
+  Your points: ${humanScore}
+  My points: ${computerScore}
+  Tied games: ${tiedScore}`);
+
+  //Decides a winner from the players' choices
+  function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+      alert(`It's a tie! We both chose ${humanChoice}`);
+      tiedScore++;
+    } else if (humanChoice === "rock" && computerChoice === "scissors" ||
+      humanChoice === "paper" && computerChoice === "rock" ||
+      humanChoice === "scissors" && computerChoice === "paper") {
+        alert(`You win! Your ${humanChoice} beats my ${computerChoice}`);
+        humanScore++;
+    } else {
+      alert(`You lose! My ${computerChoice} beats your ${humanChoice}`);
+      computerScore++;
+    }
   }
 }
 
